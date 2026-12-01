@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bingo de María Teresa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* Layout: one phone-sized column; the card is the hero. Same dark "plató" look as the presenter page. */
+:root{
+  --bg:#1e0f1b; --panel:#2c1828; --panel2:#3a2034; --line:#563150;
+  --fg:#fbefe6; --muted:#cfaec0; --gold:#f5b331; --ink:#1e0f1b; --ok:#9ad46b;
+  --display:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+html,body{background:var(--bg);color:var(--fg)}
+body{font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,9vw,42px);line-height:1;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+.code{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border-radius:16px;padding:12px 16px;flex-wrap:wrap}
+.code span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.code b{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.12em;color:var(--gold);font-variant-numeric:tabular-nums}
+.parts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.parts span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+button{font:600 15px var(--body);color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:44px;min-width:44px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cell{aspect-ratio:1;max-width:100%;border-radius:12px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:700 clamp(11px,3.2vw,15px)/1.15 var(--body);text-align:center;overflow-wrap:anywhere;hyphens:auto;overflow:hidden;min-width:0}
+.cell small{font-weight:400;font-size:.78em;color:var(--muted)}
+.cell.mk{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.cell.mk small{color:var(--ink)}
+.verdict{font-family:var(--display);font-size:26px;margin:0;color:var(--ok);text-align:center}
+.how{margin:0;color:var(--muted);font-size:15px;max-width:60ch}
+.how b{color:var(--fg)}
+.clear{align-self:flex-start;background:transparent}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+var POOL = [["A quién le importa", "Alaska y Dinarama"], ["...Baby One More Time", "Britney Spears"], ["Bailando", "Enrique Iglesias"], ["Bamboleo", "Gipsy Kings"], ["Billie Jean", "Michael Jackson"], ["Bulería", "David Bisbal"], ["Cadillac solitario", "Loquillo"], ["Caminando por la vida", "Melendi"], ["Colgando en tus manos", "Carlos Baute"], ["Columbia", "Quevedo"], ["Cómo hablar", "Amaral"], ["Corazón partío", "Alejandro Sanz"], ["Despacito", "Luis Fonsi"], ["Despechá", "Rosalía"], ["Don't Stop Me Now", "Queen"], ["Entre dos tierras", "Héroes del Silencio"], ["Escándalo", "Raphael"], ["Everybody", "Backstreet Boys"], ["Gasolina", "Daddy Yankee"], ["Hijo de la luna", "Mecano"], ["Hips Don't Lie", "Shakira"], ["I Wanna Dance with Somebody", "Whitney Houston"], ["I Will Survive", "Gloria Gaynor"], ["La bamba", "Ritchie Valens"], ["La bicicleta", "Carlos Vives y Shakira"], ["La flaca", "Jarabe de Palo"], ["La raja de tu falda", "Estopa"], ["La tortura", "Shakira"], ["Like a Prayer", "Madonna"], ["Livin' la vida loca", "Ricky Martin"], ["Macarena", "Los del Río"], ["Mamma Mia", "ABBA"], ["Marinero de luces", "Isabel Pantoja"], ["Me colé en una fiesta", "Mecano"], ["Mi gran noche", "Raphael"], ["Mon Amour", "Aitana"], ["Puedes contar conmigo", "La Oreja de Van Gogh"], ["Quiero tener tu presencia", "Seguridad Social"], ["Rosas", "La Oreja de Van Gogh"], ["Salomé", "Chayanne"], ["Sarandonga", "Lolita"], ["Sin ti no soy nada", "Amaral"], ["Sobreviviré", "Mónica Naranjo"], ["Soldadito marinero", "Fito y Fitipaldis"], ["Suavemente", "Elvis Crespo"], ["Torero", "Chayanne"], ["Total Eclipse of the Heart", "Bonnie Tyler"], ["TQG", "Karol G y Shakira"], ["Venecia", "Hombres G"], ["Vivir así es morir de amor", "Camilo Sesto"], ["Waka Waka", "Shakira"], ["Wannabe", "Spice Girls"], ["YMCA", "Village People"], ["Zapatillas", "El Canto del Loco"]];
+var SIZE = 4, MAXP = 5;
+function hash(s){ var h=1779033703^s.length; for(var i=0;i<s.length;i++){ h=Math.imul(h^s.charCodeAt(i),3432918353); h=h<<13|h>>>19; } return h>>>0; }
+function rng(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function cardFor(code, round){
+  var n=SIZE*SIZE, idx=POOL.map(function(_,i){return i;}), r=rng(hash(String(code).toUpperCase()+'#'+round));
+  for (var i=idx.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+  return idx.slice(0,n);
+}
+function lines(card, on){
+  var L=0,r,c,ok;
+  for(r=0;r<SIZE;r++){ok=true;for(c=0;c<SIZE;c++) if(!on(card[r*SIZE+c])) ok=false; if(ok) L++;}
+  for(c=0;c<SIZE;c++){ok=true;for(r=0;r<SIZE;r++) if(!on(card[r*SIZE+c])) ok=false; if(ok) L++;}
+  return {lines:L, full:card.every(on)};
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+
+var me = {code:'', round:1, marks:{}};
+try { var saved = JSON.parse(localStorage.getItem('bingo-mt')||'null'); if (saved) me = Object.assign(me, saved); } catch(e){}
+function save(){ try { localStorage.setItem('bingo-mt', JSON.stringify(me)); } catch(e){} }
+if (!me.code){ var CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; for (var k=0;k<4;k++) me.code+=CH[Math.floor(Math.random()*CH.length)]; save(); }
+
+var app = document.getElementById('app'), confirmClear = false;
+function render(){
+  var card = cardFor(me.code, me.round), mk = me.marks[me.round] || [];
+  var sc = lines(card, function(i){ return mk.indexOf(i)>=0; });
+  var msg = sc.full ? '¡Cartón completo! Grita «¡BINGO!»' : (sc.lines ? '¡Tienes línea! Grita «¡LÍNEA!»' : '');
+  var h = '<h1>Bingo musical · <em>Los 40 de María Teresa</em></h1>'+
+    '<div class="code"><span>Tu cartón</span><b>'+esc(me.code)+'</b></div>'+
+    '<div class="parts"><span>Partida</span>';
+  for (var p=1;p<=MAXP;p++) h += '<button data-p="'+p+'" class="'+(p===me.round?'on':'')+'" aria-pressed="'+(p===me.round)+'">'+p+'</button>';
+  h += '</div>'+(msg?'<p class="verdict" role="status">'+msg+'</p>':'')+
+    '<div class="card">'+card.map(function(i){ var on=mk.indexOf(i)>=0; return '<button class="cell'+(on?' mk':'')+'" data-m="'+i+'" aria-pressed="'+on+'">'+esc(POOL[i][0])+'<small>'+esc(POOL[i][1])+'</small></button>'; }).join('')+'</div>'+
+    '<p class="how"><b>Cómo se juega:</b> cuando suene una canción de tu cartón, tócala para marcarla. Si completas una fila o una columna, grita «¡Línea!». Si completas todo el cartón, grita «¡Bingo!». Enséñale tu código al presentador para que lo compruebe.</p>'+
+    '<p class="how">Cuando el presentador anuncie una partida nueva, toca su número arriba y te saldrá un cartón nuevo.</p>'+
+    (confirmClear ? '<div class="parts"><button class="on" data-a="yes">Sí, desmarcar todo</button><button data-a="no">Cancelar</button></div>'
+                  : '<button class="clear" data-a="ask">Desmarcar todo</button>');
+  app.innerHTML = h;
+}
+app.addEventListener('click', function(ev){
+  var b = ev.target.closest('button'); if (!b) return; var d = b.dataset;
+  if (d.p){ me.round = +d.p; confirmClear=false; save(); render(); window.scrollTo(0,0); return; }
+  if (d.m!=null){ var mk = me.marks[me.round] || (me.marks[me.round]=[]), x=+d.m, at=mk.indexOf(x); if(at>=0) mk.splice(at,1); else mk.push(x); save(); render(); return; }
+  if (d.a==='ask'){ confirmClear=true; render(); }
+  if (d.a==='no'){ confirmClear=false; render(); }
+  if (d.a==='yes'){ me.marks[me.round]=[]; confirmClear=false; save(); render(); }
+});
+render();
+})();
+</script>
+</body>
+</html>
