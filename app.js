@@ -7,7 +7,7 @@ var PAGE = window.FUROR_PAGE || 'guest';
 var JOIN_URL = 'https://rortegalola.github.io/los40deturu/';
 var QR_SRC = 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iMzNtbSIgaGVpZ2h0PSIzM21tIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAzMyAzMyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCBmaWxsPSJ3aGl0ZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIvPjxwYXRoIGQ9Ik0yLDJIM1YzSDJ6TTMsMkg0VjNIM3pNNCwySDVWM0g0ek01LDJINlYzSDV6TTYsMkg3VjNINnpNNywySDhWM0g3ek04LDJIOVYzSDh6TTEzLDJIMTRWM0gxM3pNMTQsMkgxNVYzSDE0ek0xNiwySDE3VjNIMTZ6TTE3LDJIMThWM0gxN3pNMjEsMkgyMlYzSDIxek0yNCwySDI1VjNIMjR6TTI1LDJIMjZWM0gyNXpNMjYsMkgyN1YzSDI2ek0yNywySDI4VjNIMjd6TTI4LDJIMjlWM0gyOHpNMjksMkgzMFYzSDI5ek0zMCwySDMxVjNIMzB6TTIsM0gzVjRIMnpNOCwzSDlWNEg4ek0xMSwzSDEyVjRIMTF6TTEyLDNIMTNWNEgxMnpNMTMsM0gxNFY0SDEzek0xNiwzSDE3VjRIMTZ6TTE3LDNIMThWNEgxN3pNMTgsM0gxOVY0SDE4ek0xOSwzSDIwVjRIMTl6TTIwLDNIMjFWNEgyMHpNMjIsM0gyM1Y0SDIyek0yNCwzSDI1VjRIMjR6TTMwLDNIMzFWNEgzMHpNMiw0SDNWNUgyek00LDRINVY1SDR6TTUsNEg2VjVINXpNNiw0SDdWNUg2ek04LDRIOVY1SDh6TTEyLDRIMTNWNUgxMnpNMTMsNEgxNFY1SDEzek0xNCw0SDE1VjVIMTR6TTE2LDRIMTdWNUgxNnpNMTksNEgyMFY1SDE5ek0yMCw0SDIxVjVIMjB6TTI0LDRIMjVWNUgyNHpNMjYsNEgyN1Y1SDI2ek0yNyw0SDI4VjVIMjd6TTI4LDRIMjlWNUgyOHpNMzAsNEgzMVY1SDMwek0yLDVIM1Y2SDJ6TTQsNUg1VjZINHpNNSw1SDZWNkg1ek02LDVIN1Y2SDZ6TTgsNUg5VjZIOHpNMTEsNUgxMlY2SDExek0xNiw1SDE3VjZIMTZ6TTE3LDVIMThWNkgxN3pNMjAsNUgyMVY2SDIwek0yNCw1SDI1VjZIMjR6TTI2LDVIMjdWNkgyNnpNMjcsNUgyOFY2SDI3ek0yOCw1SDI5VjZIMjh6TTMwLDVIMzFWNkgzMHpNMiw2SDNWN0gyek00LDZINVY3SDR6TTUsNkg2VjdINXpNNiw2SDdWN0g2ek04LDZIOVY3SDh6TTExLDZIMTJWN0gxMXpNMTQsNkgxNVY3SDE0ek0xNSw2SDE2VjdIMTV6TTE3LDZIMThWN0gxN3pNMTgsNkgxOVY3SDE4ek0xOSw2SDIwVjdIMTl6TTIwLDZIMjFWN0gyMHpNMjQsNkgyNVY3SDI0ek0yNiw2SDI3VjdIMjZ6TTI3LDZIMjhWN0gyN3pNMjgsNkgyOVY3SDI4ek0zMCw2SDMxVjdIMzB6TTIsN0gzVjhIMnpNOCw3SDlWOEg4ek0xMCw3SDExVjhIMTB6TTExLDdIMTJWOEgxMXpNMTQsN0gxNVY4SDE0ek0xNSw3SDE2VjhIMTV6TTE3LDdIMThWOEgxN3pNMjEsN0gyMlY4SDIxek0yNCw3SDI1VjhIMjR6TTMwLDdIMzFWOEgzMHpNMiw4SDNWOUgyek0zLDhINFY5SDN6TTQsOEg1VjlINHpNNSw4SDZWOUg1ek02LDhIN1Y5SDZ6TTcsOEg4VjlIN3pNOCw4SDlWOUg4ek0xMCw4SDExVjlIMTB6TTEyLDhIMTNWOUgxMnpNMTQsOEgxNVY5SDE0ek0xNiw4SDE3VjlIMTZ6TTE4LDhIMTlWOUgxOHpNMjAsOEgyMVY5SDIwek0yMiw4SDIzVjlIMjJ6TTI0LDhIMjVWOUgyNHpNMjUsOEgyNlY5SDI1ek0yNiw4SDI3VjlIMjZ6TTI3LDhIMjhWOUgyN3pNMjgsOEgyOVY5SDI4ek0yOSw4SDMwVjlIMjl6TTMwLDhIMzFWOUgzMHpNMTEsOUgxMlYxMEgxMXpNMTMsOUgxNFYxMEgxM3pNMTQsOUgxNVYxMEgxNHpNMTcsOUgxOFYxMEgxN3pNMTgsOUgxOVYxMEgxOHpNMTksOUgyMFYxMEgxOXpNMjEsOUgyMlYxMEgyMXpNMjIsOUgyM1YxMEgyMnpNMiwxMEgzVjExSDJ6TTUsMTBINlYxMUg1ek03LDEwSDhWMTFIN3pNOCwxMEg5VjExSDh6TTEwLDEwSDExVjExSDEwek0xMywxMEgxNFYxMUgxM3pNMTQsMTBIMTVWMTFIMTR6TTE1LDEwSDE2VjExSDE1ek0xNiwxMEgxN1YxMUgxNnpNMjMsMTBIMjRWMTFIMjN6TTI1LDEwSDI2VjExSDI1ek0yLDExSDNWMTJIMnpNNCwxMUg1VjEySDR6TTYsMTFIN1YxMkg2ek05LDExSDEwVjEySDl6TTE1LDExSDE2VjEySDE1ek0xNiwxMUgxN1YxMkgxNnpNMTksMTFIMjBWMTJIMTl6TTIwLDExSDIxVjEySDIwek0yMiwxMUgyM1YxMkgyMnpNMjMsMTFIMjRWMTJIMjN6TTI0LDExSDI1VjEySDI0ek0yNywxMUgyOFYxMkgyN3pNMzAsMTFIMzFWMTJIMzB6TTIsMTJIM1YxM0gyek00LDEySDVWMTNINHpNNSwxMkg2VjEzSDV6TTcsMTJIOFYxM0g3ek04LDEySDlWMTNIOHpNMTEsMTJIMTJWMTNIMTF6TTEzLDEySDE0VjEzSDEzek0xNCwxMkgxNVYxM0gxNHpNMTUsMTJIMTZWMTNIMTV6TTIxLDEySDIyVjEzSDIxek0yMiwxMkgyM1YxM0gyMnpNMjMsMTJIMjRWMTNIMjN6TTI2LDEySDI3VjEzSDI2ek0yNywxMkgyOFYxM0gyN3pNMjgsMTJIMjlWMTNIMjh6TTI5LDEySDMwVjEzSDI5ek0yLDEzSDNWMTRIMnpNNSwxM0g2VjE0SDV6TTcsMTNIOFYxNEg3ek05LDEzSDEwVjE0SDl6TTEwLDEzSDExVjE0SDEwek0xMiwxM0gxM1YxNEgxMnpNMTMsMTNIMTRWMTRIMTN6TTE0LDEzSDE1VjE0SDE0ek0xNSwxM0gxNlYxNEgxNXpNMTcsMTNIMThWMTRIMTd6TTE4LDEzSDE5VjE0SDE4ek0yMCwxM0gyMVYxNEgyMHpNMjUsMTNIMjZWMTRIMjV6TTI4LDEzSDI5VjE0SDI4ek0yOSwxM0gzMFYxNEgyOXpNMiwxNEgzVjE1SDJ6TTQsMTRINVYxNUg0ek02LDE0SDdWMTVINnpNNywxNEg4VjE1SDd6TTgsMTRIOVYxNUg4ek0xMiwxNEgxM1YxNUgxMnpNMTQsMTRIMTVWMTVIMTR6TTE1LDE0SDE2VjE1SDE1ek0xOSwxNEgyMFYxNUgxOXpNMjEsMTRIMjJWMTVIMjF6TTIyLDE0SDIzVjE1SDIyek0yMywxNEgyNFYxNUgyM3pNMjQsMTRIMjVWMTVIMjR6TTI1LDE0SDI2VjE1SDI1ek0yNywxNEgyOFYxNUgyN3pNMjksMTRIMzBWMTVIMjl6TTMwLDE0SDMxVjE1SDMwek01LDE1SDZWMTZINXpNNywxNUg4VjE2SDd6TTksMTVIMTBWMTZIOXpNMTEsMTVIMTJWMTZIMTF6TTEzLDE1SDE0VjE2SDEzek0xNCwxNUgxNVYxNkgxNHpNMTYsMTVIMTdWMTZIMTZ6TTE4LDE1SDE5VjE2SDE4ek0xOSwxNUgyMFYxNkgxOXpNMjEsMTVIMjJWMTZIMjF6TTIzLDE1SDI0VjE2SDIzek0yLDE2SDNWMTdIMnpNMywxNkg0VjE3SDN6TTQsMTZINVYxN0g0ek03LDE2SDhWMTdIN3pNOCwxNkg5VjE3SDh6TTEyLDE2SDEzVjE3SDEyek0xMywxNkgxNFYxN0gxM3pNMTQsMTZIMTVWMTdIMTR6TTE1LDE2SDE2VjE3SDE1ek0yMCwxNkgyMVYxN0gyMHpNMjIsMTZIMjNWMTdIMjJ6TTIzLDE2SDI0VjE3SDIzek0yNCwxNkgyNVYxN0gyNHpNMjUsMTZIMjZWMTdIMjV6TTI3LDE2SDI4VjE3SDI3ek0yOCwxNkgyOVYxN0gyOHpNMjksMTZIMzBWMTdIMjl6TTMwLDE2SDMxVjE3SDMwek0yLDE3SDNWMThIMnpNNSwxN0g2VjE4SDV6TTYsMTdIN1YxOEg2ek03LDE3SDhWMThIN3pNMTAsMTdIMTFWMThIMTB6TTEzLDE3SDE0VjE4SDEzek0xNCwxN0gxNVYxOEgxNHpNMTUsMTdIMTZWMThIMTV6TTE5LDE3SDIwVjE4SDE5ek0yMSwxN0gyMlYxOEgyMXpNMjQsMTdIMjVWMThIMjR6TTI1LDE3SDI2VjE4SDI1ek0yNywxN0gyOFYxOEgyN3pNMjksMTdIMzBWMThIMjl6TTIsMThIM1YxOUgyek0zLDE4SDRWMTlIM3pNNCwxOEg1VjE5SDR6TTUsMThINlYxOUg1ek02LDE4SDdWMTlINnpNOCwxOEg5VjE5SDh6TTEzLDE4SDE0VjE5SDEzek0xOCwxOEgxOVYxOUgxOHpNMTksMThIMjBWMTlIMTl6TTIwLDE4SDIxVjE5SDIwek0yMSwxOEgyMlYxOUgyMXpNMjIsMThIMjNWMTlIMjJ6TTIzLDE4SDI0VjE5SDIzek0yNSwxOEgyNlYxOUgyNXpNMjksMThIMzBWMTlIMjl6TTMsMTlINFYyMEgzek00LDE5SDVWMjBINHpNNSwxOUg2VjIwSDV6TTYsMTlIN1YyMEg2ek05LDE5SDEwVjIwSDl6TTEwLDE5SDExVjIwSDEwek0xMSwxOUgxMlYyMEgxMXpNMTIsMTlIMTNWMjBIMTJ6TTEzLDE5SDE0VjIwSDEzek0xNCwxOUgxNVYyMEgxNHpNMTUsMTlIMTZWMjBIMTV6TTE4LDE5SDE5VjIwSDE4ek0xOSwxOUgyMFYyMEgxOXpNMjMsMTlIMjRWMjBIMjN6TTI0LDE5SDI1VjIwSDI0ek0yNSwxOUgyNlYyMEgyNXpNMjcsMTlIMjhWMjBIMjd6TTMwLDE5SDMxVjIwSDMwek0yLDIwSDNWMjFIMnpNNiwyMEg3VjIxSDZ6TTcsMjBIOFYyMUg3ek04LDIwSDlWMjFIOHpNMTAsMjBIMTFWMjFIMTB6TTExLDIwSDEyVjIxSDExek0xOSwyMEgyMFYyMUgxOXpNMjIsMjBIMjNWMjFIMjJ6TTI0LDIwSDI1VjIxSDI0ek0yNSwyMEgyNlYyMUgyNXpNMjksMjBIMzBWMjFIMjl6TTMwLDIwSDMxVjIxSDMwek01LDIxSDZWMjJINXpNNiwyMUg3VjIySDZ6TTcsMjFIOFYyMkg3ek05LDIxSDEwVjIySDl6TTEwLDIxSDExVjIySDEwek0xMSwyMUgxMlYyMkgxMXpNMTYsMjFIMTdWMjJIMTZ6TTE5LDIxSDIwVjIySDE5ek0yMiwyMUgyM1YyMkgyMnpNMjQsMjFIMjVWMjJIMjR6TTI2LDIxSDI3VjIySDI2ek0yOSwyMUgzMFYyMkgyOXpNMzAsMjFIMzFWMjJIMzB6TTIsMjJIM1YyM0gyek00LDIySDVWMjNINHpNNSwyMkg2VjIzSDV6TTcsMjJIOFYyM0g3ek04LDIySDlWMjNIOHpNOSwyMkgxMFYyM0g5ek0xMSwyMkgxMlYyM0gxMXpNMTIsMjJIMTNWMjNIMTJ6TTEzLDIySDE0VjIzSDEzek0xNCwyMkgxNVYyM0gxNHpNMTUsMjJIMTZWMjNIMTV6TTE3LDIySDE4VjIzSDE3ek0xOCwyMkgxOVYyM0gxOHpNMjEsMjJIMjJWMjNIMjF6TTIyLDIySDIzVjIzSDIyek0yMywyMkgyNFYyM0gyM3pNMjQsMjJIMjVWMjNIMjR6TTI1LDIySDI2VjIzSDI1ek0yNiwyMkgyN1YyM0gyNnpNMjgsMjJIMjlWMjNIMjh6TTEwLDIzSDExVjI0SDEwek0xMywyM0gxNFYyNEgxM3pNMTQsMjNIMTVWMjRIMTR6TTE4LDIzSDE5VjI0SDE4ek0yMSwyM0gyMlYyNEgyMXpNMjIsMjNIMjNWMjRIMjJ6TTI2LDIzSDI3VjI0SDI2ek0yOCwyM0gyOVYyNEgyOHpNMjksMjNIMzBWMjRIMjl6TTMwLDIzSDMxVjI0SDMwek0yLDI0SDNWMjVIMnpNMywyNEg0VjI1SDN6TTQsMjRINVYyNUg0ek01LDI0SDZWMjVINXpNNiwyNEg3VjI1SDZ6TTcsMjRIOFYyNUg3ek04LDI0SDlWMjVIOHpNMTMsMjRIMTRWMjVIMTN6TTE0LDI0SDE1VjI1SDE0ek0yMCwyNEgyMVYyNUgyMHpNMjIsMjRIMjNWMjVIMjJ6TTI0LDI0SDI1VjI1SDI0ek0yNiwyNEgyN1YyNUgyNnpNMjksMjRIMzBWMjVIMjl6TTIsMjVIM1YyNkgyek04LDI1SDlWMjZIOHpNMTAsMjVIMTFWMjZIMTB6TTEzLDI1SDE0VjI2SDEzek0xNCwyNUgxNVYyNkgxNHpNMTUsMjVIMTZWMjZIMTV6TTE3LDI1SDE4VjI2SDE3ek0xOCwyNUgxOVYyNkgxOHpNMjAsMjVIMjFWMjZIMjB6TTIyLDI1SDIzVjI2SDIyek0yNiwyNUgyN1YyNkgyNnpNMjcsMjVIMjhWMjZIMjd6TTI4LDI1SDI5VjI2SDI4ek0yOSwyNUgzMFYyNkgyOXpNMzAsMjVIMzFWMjZIMzB6TTIsMjZIM1YyN0gyek00LDI2SDVWMjdINHpNNSwyNkg2VjI3SDV6TTYsMjZIN1YyN0g2ek04LDI2SDlWMjdIOHpNMTQsMjZIMTVWMjdIMTR6TTE2LDI2SDE3VjI3SDE2ek0xNywyNkgxOFYyN0gxN3pNMTgsMjZIMTlWMjdIMTh6TTE5LDI2SDIwVjI3SDE5ek0yMiwyNkgyM1YyN0gyMnpNMjMsMjZIMjRWMjdIMjN6TTI0LDI2SDI1VjI3SDI0ek0yNSwyNkgyNlYyN0gyNXpNMjYsMjZIMjdWMjdIMjZ6TTIsMjdIM1YyOEgyek00LDI3SDVWMjhINHpNNSwyN0g2VjI4SDV6TTYsMjdIN1YyOEg2ek04LDI3SDlWMjhIOHpNMTAsMjdIMTFWMjhIMTB6TTExLDI3SDEyVjI4SDExek0xMywyN0gxNFYyOEgxM3pNMjEsMjdIMjJWMjhIMjF6TTIyLDI3SDIzVjI4SDIyek0yNCwyN0gyNVYyOEgyNHpNMjUsMjdIMjZWMjhIMjV6TTI2LDI3SDI3VjI4SDI2ek0yNywyN0gyOFYyOEgyN3pNMjgsMjdIMjlWMjhIMjh6TTI5LDI3SDMwVjI4SDI5ek0yLDI4SDNWMjlIMnpNNCwyOEg1VjI5SDR6TTUsMjhINlYyOUg1ek02LDI4SDdWMjlINnpNOCwyOEg5VjI5SDh6TTEzLDI4SDE0VjI5SDEzek0xNSwyOEgxNlYyOUgxNXpNMTYsMjhIMTdWMjlIMTZ6TTIxLDI4SDIyVjI5SDIxek0yMiwyOEgyM1YyOUgyMnpNMjYsMjhIMjdWMjlIMjZ6TTI3LDI4SDI4VjI5SDI3ek0yOCwyOEgyOVYyOUgyOHpNMzAsMjhIMzFWMjlIMzB6TTIsMjlIM1YzMEgyek04LDI5SDlWMzBIOHpNMTMsMjlIMTRWMzBIMTN6TTE0LDI5SDE1VjMwSDE0ek0xNSwyOUgxNlYzMEgxNXpNMTgsMjlIMTlWMzBIMTh6TTE5LDI5SDIwVjMwSDE5ek0yMCwyOUgyMVYzMEgyMHpNMjEsMjlIMjJWMzBIMjF6TTIyLDI5SDIzVjMwSDIyek0yNCwyOUgyNVYzMEgyNHpNMjUsMjlIMjZWMzBIMjV6TTI2LDI5SDI3VjMwSDI2ek0yOSwyOUgzMFYzMEgyOXpNMiwzMEgzVjMxSDJ6TTMsMzBINFYzMUgzek00LDMwSDVWMzFINHpNNSwzMEg2VjMxSDV6TTYsMzBIN1YzMUg2ek03LDMwSDhWMzFIN3pNOCwzMEg5VjMxSDh6TTEwLDMwSDExVjMxSDEwek0xMSwzMEgxMlYzMUgxMXpNMTIsMzBIMTNWMzFIMTJ6TTEzLDMwSDE0VjMxSDEzek0xNCwzMEgxNVYzMUgxNHpNMTUsMzBIMTZWMzFIMTV6TTE3LDMwSDE4VjMxSDE3ek0xOSwzMEgyMFYzMUgxOXpNMjAsMzBIMjFWMzFIMjB6TTIyLDMwSDIzVjMxSDIyek0yNiwzMEgyN1YzMUgyNnpNMjksMzBIMzBWMzFIMjl6IiBpZD0icXItcGF0aCIgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==';
 var COLORS = ['var(--t0)','var(--t1)','var(--t2)','var(--t3)'];
-var DEFAULT_NAMES = ['Equipo Oro','Equipo Azul','Equipo Coral','Equipo Verde'];
+var DEFAULT_NAMES = ['Gafas','Collar','Corbatas','Pulseras'];
 var FIREBASE_VER = '10.12.2';
 
 /* ---------- Las 6 pruebas: María Teresa en todas ---------- */
@@ -16,28 +16,28 @@ var ROUNDS = [
    how:'Suena la intro. El primer equipo que grite título y artista se lleva el punto. María Teresa decide si la respuesta vale.',
    note:'Pide al técnico las intros una a una. Desvela cada respuesta en pantalla cuando alguien acierte.',
    items:[['Devuélveme a mi chica','Hombres G'],['Malamente','Rosalía'],['Cuando zarpa el amor','Camela'],['Tití me preguntó','Bad Bunny']]},
-  {t:'dueto', title:'Dueto con la cumpleañera', pts:'3 puntos al mejor dueto', hide:false,
+  {t:'dueto', fav:true, title:'Dueto con la cumpleañera', pts:'3 puntos al mejor dueto', hide:false,
    how:'Cada equipo manda a una persona a cantar con María Teresa. Ella elige el mejor dueto.',
    note:'Con 4 equipos, una estrofa o un estribillo por equipo. Usa el cronómetro de 30 s si se alarga.',
    items:[['Completamente loca','Alejandro Sanz']]},
-  {t:'letra', title:'Sigue la letra', pts:'2 puntos por equipo que lo consiga', hide:false,
+  {t:'letra', fav:true, title:'Sigue la letra', pts:'2 puntos por equipo que lo consiga', hide:false,
    how:'Se corta la música y el equipo tiene que seguir cantando de memoria. María Teresa decide si vale.',
    note:'Un turno por equipo: corta en un punto distinto de la canción cada vez.',
    items:[['Todos los besos','Los Rebujitos']]},
-  {t:'bingo', title:'Bingo musical', pts:'Línea +2 · Bingo +5 para su equipo', hide:false,
-   how:'Todos juegan con su cartón en el móvil. Escuchad, marcad y gritad «¡Línea!» o «¡Bingo!». Los puntos van para el equipo del ganador.',
-   note:'Saca canciones y pídeselas al técnico. Deja sonar unos 20-30 segundos cada una.',
-   items:[]},
   {t:'baile', title:'Baila como María Teresa', pts:'3 puntos al mejor equipo', hide:false,
    how:'María Teresa marca los pasos y los equipos la copian. Ella elige al equipo que mejor lo hace.',
    note:'Que salgan todos los equipos a la vez. Pide un aplauso para cada equipo antes de que ella decida.',
    items:[['Aserejé','Las Ketchup']]},
-  {t:'final', title:'Gran final con María Teresa', pts:'Puntos dobles: 6 al ganador', hide:false,
+  {t:'final', fav:true, title:'Gran final con María Teresa', pts:'Puntos dobles: 6 al ganador', hide:false,
    how:'Todos los equipos cantan con María Teresa. Ella elige el equipo ganador de la final.',
    note:'Cierra con brindis. Después de esta prueba se anuncia el equipo campeón.',
    items:[['Tú y yo volvemos al amor','Mónica Naranjo']]}
 ];
-var POOL = [["A quién le importa", "Alaska y Dinarama"], ["...Baby One More Time", "Britney Spears"], ["Bailando", "Enrique Iglesias"], ["Bamboleo", "Gipsy Kings"], ["Billie Jean", "Michael Jackson"], ["Bulería", "David Bisbal"], ["Cadillac solitario", "Loquillo"], ["Caminando por la vida", "Melendi"], ["Colgando en tus manos", "Carlos Baute"], ["Columbia", "Quevedo"], ["Cómo hablar", "Amaral"], ["Corazón partío", "Alejandro Sanz"], ["Despacito", "Luis Fonsi"], ["Despechá", "Rosalía"], ["Don't Stop Me Now", "Queen"], ["Entre dos tierras", "Héroes del Silencio"], ["Escándalo", "Raphael"], ["Everybody", "Backstreet Boys"], ["Gasolina", "Daddy Yankee"], ["Hijo de la luna", "Mecano"], ["Hips Don't Lie", "Shakira"], ["I Wanna Dance with Somebody", "Whitney Houston"], ["I Will Survive", "Gloria Gaynor"], ["La bamba", "Ritchie Valens"], ["La bicicleta", "Carlos Vives y Shakira"], ["La flaca", "Jarabe de Palo"], ["La raja de tu falda", "Estopa"], ["La tortura", "Shakira"], ["Like a Prayer", "Madonna"], ["Livin' la vida loca", "Ricky Martin"], ["Macarena", "Los del Río"], ["Mamma Mia", "ABBA"], ["Marinero de luces", "Isabel Pantoja"], ["Me colé en una fiesta", "Mecano"], ["Mi gran noche", "Raphael"], ["Mon Amour", "Aitana"], ["Puedes contar conmigo", "La Oreja de Van Gogh"], ["Quiero tener tu presencia", "Seguridad Social"], ["Rosas", "La Oreja de Van Gogh"], ["Salomé", "Chayanne"], ["Sarandonga", "Lolita"], ["Sin ti no soy nada", "Amaral"], ["Sobreviviré", "Mónica Naranjo"], ["Soldadito marinero", "Fito y Fitipaldis"], ["Suavemente", "Elvis Crespo"], ["Torero", "Chayanne"], ["Total Eclipse of the Heart", "Bonnie Tyler"], ["TQG", "Karol G y Shakira"], ["Venecia", "Hombres G"], ["Vivir así es morir de amor", "Camilo Sesto"], ["Waka Waka", "Shakira"], ["Wannabe", "Spice Girls"], ["YMCA", "Village People"], ["Zapatillas", "El Canto del Loco"]];
+var BINGO = {
+  how:'Todos juegan con su cartón en el móvil. Escuchad, marcad y gritad «¡Línea!» o «¡Bingo!». Si suena una favorita de María Teresa, ¡todos a cantar con ella!',
+  note:'Saca canciones y pídeselas al técnico. Deja sonar unos 20-30 segundos cada una. Hay premio para la primera línea y para el bingo.'
+};
+var POOL = [["A quién le importa", "Alaska y Dinarama"], ["...Baby One More Time", "Britney Spears"], ["Bailando", "Enrique Iglesias"], ["Bamboleo", "Gipsy Kings"], ["Billie Jean", "Michael Jackson"], ["Bulería", "David Bisbal"], ["Cadillac solitario", "Loquillo"], ["Caminando por la vida", "Melendi"], ["Colgando en tus manos", "Carlos Baute"], ["Columbia", "Quevedo"], ["Cómo hablar", "Amaral"], ["Corazón partío", "Alejandro Sanz"], ["Despacito", "Luis Fonsi"], ["Despechá", "Rosalía"], ["Don't Stop Me Now", "Queen"], ["Entre dos tierras", "Héroes del Silencio"], ["Escándalo", "Raphael"], ["Everybody", "Backstreet Boys"], ["Gasolina", "Daddy Yankee"], ["Hijo de la luna", "Mecano"], ["Hips Don't Lie", "Shakira"], ["I Wanna Dance with Somebody", "Whitney Houston"], ["I Will Survive", "Gloria Gaynor"], ["La bamba", "Ritchie Valens"], ["La bicicleta", "Carlos Vives y Shakira"], ["La flaca", "Jarabe de Palo"], ["La raja de tu falda", "Estopa"], ["La tortura", "Shakira"], ["Like a Prayer", "Madonna"], ["Livin' la vida loca", "Ricky Martin"], ["Macarena", "Los del Río"], ["Mamma Mia", "ABBA"], ["Marinero de luces", "Isabel Pantoja"], ["Me colé en una fiesta", "Mecano"], ["Mi gran noche", "Raphael"], ["Mon Amour", "Aitana"], ["Puedes contar conmigo", "La Oreja de Van Gogh"], ["Quiero tener tu presencia", "Seguridad Social"], ["Rosas", "La Oreja de Van Gogh"], ["Salomé", "Chayanne"], ["Sarandonga", "Lolita"], ["Sin ti no soy nada", "Amaral"], ["Sobreviviré", "Mónica Naranjo"], ["Soldadito marinero", "Fito y Fitipaldis"], ["Suavemente", "Elvis Crespo"], ["Torero", "Chayanne"], ["Total Eclipse of the Heart", "Bonnie Tyler"], ["TQG", "Karol G y Shakira"], ["Venecia", "Hombres G"], ["Vivir así es morir de amor", "Camilo Sesto"], ["Waka Waka", "Shakira"], ["Wannabe", "Spice Girls"], ["YMCA", "Village People"], ["Zapatillas", "El Canto del Loco"], ["★ Completamente loca", "Alejandro Sanz"], ["★ Todos los besos", "Los Rebujitos"], ["★ Tú y yo volvemos al amor", "Mónica Naranjo"]];
 var SIZE = 4;
 
 /* ---------- utilidades ---------- */
@@ -61,7 +61,7 @@ function score(card, on){
 }
 
 /* ---------- estado compartido ---------- */
-function defGame(){ return {cur:0, scores:[0,0,0,0], rev:{}, bingo:{round:1, called:[]}, timerEnd:0, locked:false}; }
+function defGame(){ return {cur:0, scores:[0,0,0,0], rev:{}, bingo:{round:1, called:[]}, bingoOn:false, timerEnd:0, locked:true}; }
 function normGame(v){
   var g = Object.assign(defGame(), v||{});
   g.scores = [0,1,2,3].map(function(i){ return +(toArr(v&&v.scores)[i])||0; });
@@ -137,7 +137,7 @@ function itemsHtml(r, host){
     return '<li>'+label+btn+'</li>';
   }).join('')+'</ul>';
 }
-function kicker(r){ return '<div class="kicker"><span class="chip">Prueba '+(St.game.cur+1)+' de '+ROUNDS.length+'</span><span>'+esc(r.pts)+'</span></div>'; }
+function kicker(r){ return '<div class="kicker"><span class="chip">Prueba '+(St.game.cur+1)+' de '+ROUNDS.length+'</span>'+(r.fav?'<span class="chip fav">★ Favorita de María Teresa</span>':'')+'<span>'+esc(r.pts)+'</span></div>'; }
 function timerHtml(){
   if (!St.game.timerEnd) return '';
   var left = Math.ceil((St.game.timerEnd - Date.now())/1000);
@@ -164,44 +164,44 @@ function paint(html){
 var H = {tab:'concurso', chk:'', confirm:''};
 function hostStage(){
   var r = ROUNDS[St.game.cur];
-  if (!r) return '<section class="panel"><p class="title">¡Fin del concurso!</p><p class="how">Anuncia al equipo campeón y que María Teresa entregue el premio.</p><div class="ctrl"><button class="ghost" data-act="prev">← Volver a la última prueba</button></div></section>';
+  if (!r) return '<section class="panel"><p class="title">¡Fin del concurso!</p><p class="how">Anuncia al equipo campeón y que María Teresa entregue el premio. Después, el bingo musical.</p><div class="ctrl"><button class="ghost" data-act="prev">← Volver a la última prueba</button><button class="on big" data-act="gobingo">Ir al bingo →</button></div></section>';
   var h = '<section class="panel">'+kicker(r)+'<p class="title">'+esc(r.title)+'</p><p class="how">'+esc(r.how)+'</p>'+
     (r.note?'<p class="note"><b>Para ti:</b> '+esc(r.note)+'</p>':'')+itemsHtml(r,true);
-  if (r.t==='bingo') h += hostBingo();
   h += '<div class="ctrl"><button data-timer="15">15 s</button><button data-timer="30">30 s</button><button data-timer="60">60 s</button></div>'+
     '<div class="ctrl"><button class="ghost" data-act="prev"'+(St.game.cur===0?' disabled':'')+'>← Anterior</button><button class="on big" data-act="next">'+(St.game.cur===ROUNDS.length-1?'Terminar concurso':'Siguiente prueba →')+'</button></div></section>';
   return h;
 }
 function hostBingo(){
   var B=St.game.bingo, last=B.called[B.called.length-1], left=POOL.length-B.called.length;
-  var h = '<div class="panel" style="background:var(--panel2)"><div class="kicker"><span>Partida '+B.round+'</span><span>'+B.called.length+' de '+POOL.length+' sonadas</span></div>';
+  if (!St.game.bingoOn) return '<section class="panel"><div class="kicker"><span class="chip">Después del concurso</span></div><p class="title">Bingo musical</p><p class="how">'+esc(BINGO.how)+'</p><p class="note"><b>Para ti:</b> '+esc(BINGO.note)+'</p><p class="help">Al empezar, la pantalla grande y todos los móviles pasan al bingo. El marcador del concurso se guarda.</p><div class="ctrl"><button class="on big" data-act="bingoon">Empezar el bingo en todas las pantallas</button></div></section>';
+  var h = '<section class="panel"><div class="kicker"><span class="chip">Bingo musical</span><span>Partida '+B.round+'</span><span>'+B.called.length+' de '+POOL.length+' sonadas</span></div><p class="note"><b>Para ti:</b> '+esc(BINGO.note)+'</p>';
   h += (last!=null) ? '<p class="help">Pídele al técnico:</p><p class="big-song">'+esc(POOL[last][0])+'</p><p class="help">'+esc(POOL[last][1])+'</p>' : '<p class="help">Pulsa «Sacar canción» y pídesela al técnico.</p>';
   h += '<div class="ctrl"><button class="on big" data-act="draw"'+(left?'':' disabled')+'>Sacar canción</button><button class="ghost" data-act="undo"'+(B.called.length?'':' disabled')+'>Deshacer la última</button></div>';
   h += '<h2>Comprobar un cartón</h2><div class="ctrl"><label style="flex:2 1 160px">Código del cartón<input id="chk" autocomplete="off" autocapitalize="characters" maxlength="6" value="'+esc(H.chk)+'"></label><button data-act="check" style="align-self:flex-end">Comprobar</button></div>';
   if (H.chk){
     var card=cardFor(H.chk,B.round), sc=score(card,function(i){return B.called.indexOf(i)>=0;});
-    h += '<p class="verdict '+(sc.lines?'yes':'no')+'">'+(sc.full?'¡Bingo válido! +5 a su equipo':(sc.lines?'Línea válida: +2 a su equipo':'Todavía no tiene línea'))+'</p>'+
-      '<div class="card">'+card.map(function(i){ return '<div class="cell'+(B.called.indexOf(i)>=0?' ok':'')+'">'+esc(POOL[i][0])+'<small>'+esc(POOL[i][1])+'</small></div>'; }).join('')+'</div>';
+    h += '<p class="verdict '+(sc.lines?'yes':'no')+'">'+(sc.full?'¡Bingo válido!':(sc.lines?'¡Línea válida!':'Todavía no tiene línea'))+'</p>'+
+      '<div class="card check">'+card.map(function(i){ return '<div class="cell'+(B.called.indexOf(i)>=0?' ok':'')+'">'+esc(POOL[i][0])+'<small>'+esc(POOL[i][1])+'</small></div>'; }).join('')+'</div>';
   }
   if (B.called.length) h += '<p class="help">Ya han sonado:</p><ul class="called">'+B.called.slice().reverse().map(function(i){return '<li>'+esc(POOL[i][0])+'</li>';}).join('')+'</ul>';
   h += (H.confirm==='newgame') ? '<div class="ctrl"><button class="on" data-act="newgame">Sí, empezar partida '+(B.round+1)+'</button><button class="ghost" data-act="cancel">Cancelar</button></div>'
                                : '<div class="ctrl"><button class="ghost" data-act="ask-newgame">Nueva partida (cartones nuevos en todos los móviles)</button></div>';
-  return h+'</div>';
+  h += '<div class="ctrl"><button class="ghost" data-act="bingooff">Terminar el bingo y volver al marcador</button></div>';
+  return h+'</section>';
 }
 function hostList(){
   return '<h2>Pruebas</h2><section class="list">'+ROUNDS.map(function(r,i){
-    return '<div class="li'+(i===St.game.cur?' cur':'')+(i<St.game.cur?' done':'')+'"><span class="n">'+(i+1)+'</span><span class="t">'+esc(r.title)+'<small>'+esc(r.items.map(function(x){return x[0];}).join(' · ')||'Con el cartón del móvil')+'</small></span><button class="ghost" data-go="'+i+'">Ir</button></div>';
+    return '<div class="li'+(i===St.game.cur?' cur':'')+(i<St.game.cur?' done':'')+'"><span class="n">'+(i+1)+'</span><span class="t">'+esc(r.title)+'<small>'+(r.fav?'★ ':'')+esc(r.items.map(function(x){return x[0];}).join(' · '))+'</small></span><button class="ghost" data-go="'+i+'">Ir</button></div>';
   }).join('')+'</section>';
 }
 function hostSetup(){
   var rules = JSON.stringify({rules:{'.read':true,
     game:{'.write':"auth != null && auth.uid === '"+(St.uid||'TU_CODIGO')+"'"},
     names:{'$t':{'.write':"auth != null && (auth.uid === '"+(St.uid||'TU_CODIGO')+"' || root.child('game/locked').val() !== true)",'.validate':'newData.isString() && newData.val().length > 0 && newData.val().length <= 24'}}}}, null, 2);
-  var h = '<section class="panel"><h2>Nombres de los equipos</h2><p class="help">Cada equipo puede ponerse nombre desde su móvil. Aquí puedes corregirlos y, cuando estén listos, bloquearlos.</p>'+
-    St.names.map(function(n,i){ return '<label style="--tc:'+COLORS[i]+'">Equipo '+(i+1)+'<input id="nm-'+i+'" data-name="'+i+'" maxlength="24" value="'+esc(n)+'"></label>'; }).join('')+
-    '<div class="ctrl"><button data-act="lock" class="'+(St.game.locked?'on':'')+'">'+(St.game.locked?'Nombres bloqueados':'Bloquear nombres')+'</button></div></section>';
+  var h = '<section class="panel"><h2>Nombres de los equipos</h2><p class="help">Cada invitado elige en su móvil el accesorio que le ha tocado. Aquí puedes cambiar los nombres si hace falta.</p>'+
+    St.names.map(function(n,i){ return '<label style="--tc:'+COLORS[i]+'">Equipo '+(i+1)+'<input id="nm-'+i+'" data-name="'+i+'" maxlength="24" value="'+esc(n)+'"></label>'; }).join('')+'</section>';
   h += '<section class="panel"><h2>Invitados</h2><div class="ctrl" style="align-items:center"><img class="qr" alt="QR de la página de los móviles" src="'+QR_SRC+'"><div style="flex:2 1 220px"><p class="help">Que escaneen el QR o abran:</p><p><b>'+esc(JOIN_URL.replace('https://',''))+'</b></p><p class="help">Para el monitor grande abre la pantalla en otra ventana, arrástrala a ese monitor y pulsa F11.</p></div></div><a class="btn" href="pantalla.html" target="_blank" rel="noopener">Abrir pantalla grande</a></section>';
-  h += '<section class="panel"><h2>Reiniciar</h2><p class="help">Pone los marcadores a cero y vuelve a la prueba 1. Úsalo después del ensayo.</p>'+
+  h += '<section class="panel"><h2>Reiniciar</h2><p class="help">Pone los marcadores a cero, vuelve a la prueba 1, devuelve los nombres Gafas, Collar, Corbatas y Pulseras y prepara cartones de bingo nuevos. Úsalo después del ensayo.</p>'+
     (H.confirm==='reset' ? '<div class="ctrl"><button class="on" data-act="reset">Sí, poner todo a cero</button><button class="ghost" data-act="cancel">Cancelar</button></div>' : '<div class="ctrl"><button data-act="ask-reset">Poner todo a cero</button></div>')+'</section>';
   h += '<section class="panel"><h2>Conexión</h2>'+statusPill()+
     (St.mode==='firebase' ? '<p class="help">Tu código de presentador (copia las reglas de abajo en Firebase → Realtime Database → Reglas → Publicar):</p><p><b>'+esc(St.uid||'…')+'</b></p><pre class="rules" id="rules">'+esc(rules)+'</pre><div class="ctrl"><button data-act="copyrules">Copiar reglas</button></div>'
@@ -210,8 +210,8 @@ function hostSetup(){
 }
 function renderHost(){
   var h = '<div class="wrap"><header><div><h1>Presentador · <em>Los 40 de María Teresa</em></h1></div>'+statusPill()+'</header>'+
-    '<nav class="tabs"><button data-tab="concurso" class="'+(H.tab==='concurso'?'on':'')+'">Concurso</button><button data-tab="ajustes" class="'+(H.tab==='ajustes'?'on':'')+'">Equipos y ajustes</button><a class="btn" href="pantalla.html" target="_blank" rel="noopener">Pantalla grande ↗</a></nav>';
-  h += (H.tab==='concurso') ? scoresHtml({host:true}) + hostStage() + hostList() : hostSetup();
+    '<nav class="tabs"><button data-tab="concurso" class="'+(H.tab==='concurso'?'on':'')+'">Concurso</button><button data-tab="bingo" class="'+(H.tab==='bingo'?'on':'')+'">Bingo'+(St.game.bingoOn?' ●':'')+'</button><button data-tab="ajustes" class="'+(H.tab==='ajustes'?'on':'')+'">Equipos y ajustes</button><a class="btn" href="pantalla.html" target="_blank" rel="noopener">Pantalla grande ↗</a></nav>';
+  h += (H.tab==='concurso') ? (St.game.bingoOn?'<p class="note"><b>Ojo:</b> el bingo está en marcha en las pantallas. Termínalo en la pestaña Bingo para volver a mostrar el marcador.</p>':'') + scoresHtml({host:true}) + hostStage() + hostList() : (H.tab==='bingo' ? hostBingo() : hostSetup());
   paint(h+'</div>'+timerHtml());
 }
 var actx=null;
@@ -234,8 +234,10 @@ function hostClick(b){
     case 'ask-reset': H.confirm='reset'; render(); break;
     case 'cancel': H.confirm=''; render(); break;
     case 'newgame': H.confirm=''; H.chk=''; upd(function(g){ g.bingo.round++; g.bingo.called=[]; }); break;
-    case 'reset': H.confirm=''; H.chk=''; H.tab='concurso'; upd(function(g){ var l=g.locked; Object.assign(g, defGame()); g.locked=l; }); break;
-    case 'lock': upd(function(g){ g.locked=!g.locked; }); break;
+    case 'reset': H.confirm=''; H.chk=''; H.tab='concurso'; upd(function(g){ var r=(g.bingo&&g.bingo.round||1)+1; Object.assign(g, defGame()); g.bingo.round=r; }); DEFAULT_NAMES.forEach(function(n,i){ St.setName(i,n); }); break;
+    case 'gobingo': H.tab='bingo'; render(); window.scrollTo(0,0); break;
+    case 'bingoon': upd(function(g){ g.bingoOn=true; g.timerEnd=0; }); break;
+    case 'bingooff': upd(function(g){ g.bingoOn=false; }); H.tab='concurso'; break;
     case 'copyrules': var t=document.getElementById('rules').textContent;
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent='Copiadas'; }, function(){ var r=document.createRange(); r.selectNodeContents(document.getElementById('rules')); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Seleccionadas: pulsa Ctrl+C'; });
       break;
@@ -249,15 +251,15 @@ function hostChange(el){
 /* ---------- PANTALLA GRANDE ---------- */
 function renderScreen(){
   var r = ROUNDS[St.game.cur], h = '<div class="screen"><header><h1>Furor · <em>Los 40 de María Teresa</em></h1>'+(St.mode==='firebase'&&St.online?'':statusPill())+'</header>'+scoresHtml({})+'<section class="stage">';
-  if (!r){
+  if (St.game.bingoOn){
+    h += '<div><div class="kicker"><span class="chip">Después del concurso</span></div><p class="title">Bingo musical · Partida '+St.game.bingo.round+'</p><p class="how">'+esc(BINGO.how)+'</p><p class="bigcount"><span class="bignum">'+St.game.bingo.called.length+'</span> canciones han sonado</p></div>';
+  } else if (!r){
     var L=leader();
-    h += '<div><p class="kicker"><span class="chip">Fin del concurso</span></p><p class="title">'+(L>=0?'¡Gana '+esc(St.names[L])+'!':'¡Empate! Decide María Teresa')+'</p><p class="how">Gracias por cantar. Que siga la fiesta.</p></div>';
-  } else if (r.t==='bingo'){
-    h += '<div>'+kicker(r)+'<p class="title">Bingo musical · Partida '+St.game.bingo.round+'</p><p class="how">'+esc(r.how)+'</p><p class="bignum">'+St.game.bingo.called.length+'</p><p class="how">canciones han sonado</p></div>';
+    h += '<div><p class="kicker"><span class="chip">Fin del concurso</span></p><p class="title">'+(L>=0?'¡Gana '+esc(St.names[L])+'!':'¡Empate! Decide María Teresa')+'</p><p class="how">Y ahora… ¡bingo musical! Abrid el móvil.</p></div>';
   } else {
     h += '<div>'+kicker(r)+'<p class="title">'+esc(r.title)+'</p><p class="how">'+esc(r.how)+'</p>'+itemsHtml(r,false)+'</div>';
   }
-  h += '<div class="join"><img class="qr" alt="QR para unirse" src="'+QR_SRC+'"><span>Escanea y elige tu equipo</span><b>'+esc(JOIN_URL.replace('https://','').replace(/\/$/,''))+'</b></div></section></div>';
+  h += '<div class="join"><img class="qr" alt="QR para unirse" src="'+QR_SRC+'"><span>Escanea y elige el accesorio que te ha tocado</span><b>'+esc(JOIN_URL.replace('https://','').replace(/\/$/,''))+'</b></div></section></div>';
   paint(h+timerHtml());
 }
 
@@ -266,7 +268,7 @@ var me = Object.assign({team:-1, code:'', marks:{}, round:1, view:''}, lsGet('fu
 if (!me.code){ var CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; for (var k=0;k<4;k++) me.code+=CH[Math.floor(Math.random()*CH.length)]; }
 function saveMe(){ lsSet('furor40-me', me); }
 saveMe();
-var G = {editing:false, seenCur:-1, view:''};
+var G = {editing:false, seenCur:null, view:''};
 function live(){ return St.mode==='firebase'; }
 function guestRound(){ return live() ? St.game.bingo.round : me.round; }
 function guestBingo(){
@@ -280,7 +282,7 @@ function guestBingo(){
   }
   h += (msg?'<p class="verdict yes" role="status">'+msg+'</p>':'')+
     '<div class="card">'+card.map(function(i){ var on=mk.indexOf(i)>=0; return '<button class="cell'+(on?' mk':'')+'" data-m="'+i+'" aria-pressed="'+on+'">'+esc(POOL[i][0])+'<small>'+esc(POOL[i][1])+'</small></button>'; }).join('')+'</div>'+
-    '<p class="help">Cuando suene una canción de tu cartón, tócala. Si completas una fila o columna, grita «¡Línea!»; si completas todo, «¡Bingo!». Enseña tu código al presentador: los puntos son para tu equipo.</p>'+
+    '<p class="help">Cuando suene una canción de tu cartón, tócala. Si completas una fila o columna, grita «¡Línea!»; si completas todo, «¡Bingo!». Enseña tu código al presentador para que lo compruebe.</p>'+
     (live()?'<p class="help">Han sonado '+St.game.bingo.called.length+' canciones.</p>':'')+'</section>';
   return h;
 }
@@ -293,24 +295,23 @@ function guestContest(){
 function renderGuest(){
   var h = '<div class="wrap">';
   if (me.team<0){
-    h += '<h1>Furor · <em>Los 40 de María Teresa</em></h1><h2>¿De qué equipo eres?</h2><p class="help">Elige el equipo que te ha tocado. Podrás cambiarlo luego.</p>'+
+    h += '<h1>Furor · <em>Los 40 de María Teresa</em></h1><h2>¿Qué accesorio te ha tocado?</h2><p class="help">Ese es tu equipo. Podrás cambiarlo luego si te equivocas.</p>'+
       '<div class="pick">'+St.names.map(function(n,i){ return '<button data-team="'+i+'" style="--tc:'+COLORS[i]+'">'+esc(n)+'</button>'; }).join('')+'</div>';
     paint(h+'</div>'); return;
   }
-  var canName = live() && !St.game.locked;
   h += '<section class="band" style="--tc:'+COLORS[me.team]+'"><span class="lab">Tu equipo</span>';
   if (G.editing){
     h += '<label style="color:var(--ink)">Nombre del equipo<input id="tname" maxlength="24" value="'+esc(St.names[me.team])+'"></label><div class="ctrl"><button data-act="savename">Guardar nombre</button><button data-act="noname">Cancelar</button></div>';
   } else {
-    h += '<span class="nm">'+esc(St.names[me.team])+'</span><div class="ctrl">'+(canName?'<button data-act="editname">Cambiar nombre</button>':'')+'<button data-act="switch">Cambiar de equipo</button></div>';
+    h += '<span class="nm">'+esc(St.names[me.team])+'</span><div class="ctrl">'+'<button data-act="switch">Cambiar de equipo</button></div>';
   }
   h += '</section>';
   if (!live()) h += '<p class="help">El marcador está en la pantalla grande.</p>';
   else if (!St.online) h += '<p class="pill warn">Conectando… revisa tus datos móviles</p>';
-  var isBingo = ROUNDS[St.game.cur] && ROUNDS[St.game.cur].t==='bingo';
-  if (St.game.cur!==G.seenCur){ G.seenCur=St.game.cur; G.view = isBingo ? 'bingo' : 'concurso'; }
+  var isBingo = !!St.game.bingoOn;
+  if (isBingo!==G.seenCur){ G.seenCur=isBingo; G.view = isBingo ? 'bingo' : 'concurso'; }
   var view = live() ? G.view : 'bingo';
-  if (live()) h += '<nav class="tabs"><button data-view="concurso" class="'+(view==='concurso'?'on':'')+'">Marcador</button><button data-view="bingo" class="'+(view==='bingo'?'on':'')+'">Mi cartón de bingo</button></nav>';
+  if (live() && isBingo) h += '<nav class="tabs"><button data-view="concurso" class="'+(view==='concurso'?'on':'')+'">Marcador</button><button data-view="bingo" class="'+(view==='bingo'?'on':'')+'">Mi cartón de bingo</button></nav>';
   h += (view==='bingo') ? guestBingo() : guestContest();
   paint(h+'</div>');
 }

@@ -45,6 +45,8 @@ label{display:flex;flex-direction:column;gap:4px;font-size:12px;letter-spacing:.
 /* prueba */
 .kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .chip{padding:4px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:800;letter-spacing:.04em}
+
+.chip.fav{background:var(--t2);color:var(--ink)}
 .title{font-family:var(--display);font-size:clamp(28px,7vw,42px);line-height:1.05;margin:0;text-wrap:balance}
 .how{margin:0;max-width:62ch;font-size:17px}
 .note{background:var(--panel2);border-radius:12px;padding:10px 12px;font-size:15px;margin:0}
@@ -111,7 +113,7 @@ pre.rules{background:var(--bg);border:1px solid var(--line);border-radius:10px;p
 .screen .join{display:flex;flex-direction:column;align-items:center;gap:1vh;text-align:center;font-size:1.3vw;color:var(--muted)}
 .screen .join .qr{width:14vw;height:14vw}
 .screen .join b{color:var(--fg)}
-.screen .bignum{font-family:var(--display);font-size:min(8vw,16vh);line-height:1;color:var(--gold)}
-.panel .panel .cell{background:var(--panel)}
-.panel .panel .card{max-width:460px}
+.screen .bignum{font-family:var(--display);font-size:min(6vw,12vh);line-height:1;color:var(--gold)}
+.card.check{max-width:460px}
+.screen .bigcount{margin:0;font-size:min(1.7vw,3.4vh);color:var(--muted);display:flex;align-items:baseline;gap:1vw}
 @media (prefers-reduced-motion:no-preference){.team .pts{transition:transform .25s}.team .pts.bump{transform:scale(1.15)}}
