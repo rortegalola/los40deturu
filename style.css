@@ -129,3 +129,31 @@ pre.rules{background:var(--bg);border:1px solid var(--line);border-radius:10px;p
 .chip.live{background:var(--t3)}
 .buzzwin{margin:0;font-family:var(--display);font-size:min(3.4vw,7vh);line-height:1.1;color:var(--tc)}
 .buzzwin.open{color:var(--t3)}
+
+/* pasos de cada prueba */
+.steps{margin:0;padding:0;list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:8px;max-width:62ch}
+.steps li{counter-increment:st;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:baseline;font-size:17px}
+.steps li::before{content:counter(st);font-family:var(--display);color:var(--ink);background:var(--gold);border-radius:999px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.screen .steps{gap:1.1vh;max-width:none}
+.screen .steps li{font-size:min(1.9vw,3.6vh);grid-template-columns:min(2.6vw,5vh) 1fr;gap:1vw}
+.screen .steps li::before{width:min(2.3vw,4.6vh);height:min(2.3vw,4.6vh);font-size:min(1.4vw,2.8vh)}
+.screen .title.winner{font-size:min(6vw,12vh)}
+.screen .items .s small{font-size:.6em}
+
+/* pantalla grande compacta: todo en un solo vistazo */
+.screen{padding:2vh 2.5vw;gap:1.8vh}
+.screen h1{font-size:min(2.6vw,5vh)}
+.screen .team{padding:1vw 1.4vw;gap:.4vh}
+.screen .team .name{font-size:min(1.5vw,3vh)}
+.screen .team .pts{font-size:min(4.6vw,9vh)}
+.screen .stage{padding:1.6vw 2.4vw;gap:2.5vw}
+.screen .stage>div:first-child{gap:1.3vh}
+.screen .title{font-size:min(3.3vw,6.4vh)}
+.screen .kicker{font-size:min(1.1vw,2.2vh)}
+.screen .steps li{font-size:min(1.65vw,3.2vh)}
+.screen .items{gap:.8vw}
+.screen .items li{padding:.7vw 1.1vw}
+.screen .items .s{font-size:min(1.6vw,3.2vh)}
+.screen .buzzwin{font-size:min(2.4vw,4.8vh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen .join .qr{width:min(11vw,22vh);height:min(11vw,22vh)}
+.screen .join{font-size:min(1.1vw,2.2vh)}

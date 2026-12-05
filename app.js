@@ -10,30 +10,36 @@ var COLORS = ['var(--t0)','var(--t1)','var(--t2)','var(--t3)'];
 var DEFAULT_NAMES = ['Gafas','Collar','Corbatas','Pulseras'];
 var FIREBASE_VER = '10.12.2';
 
-/* ---------- Las 6 pruebas: María Teresa en todas ---------- */
+/* ---------- Las 5 pruebas: María Teresa en todas ---------- */
 var ROUNDS = [
   {t:'adivina', title:'¿Qué canción es?', pts:'1 punto por acierto', hide:true,
    how:'Suena la intro. El primer equipo que pulse en el móvil responde: si acierta título y artista, se lleva el punto. María Teresa decide si vale.',
    note:'Antes de cada intro pulsa «Nueva ronda de pulsador». Cuando un equipo pulse, para la música y deja que responda. Si falla, responde el siguiente de la lista. Desvela la respuesta en pantalla al acertar.',
+   steps:['Escuchad la intro que suena.','Pulsad «¡PULSA!» en el móvil lo más rápido posible.','Responde el equipo más rápido: título y artista.','Si falla, responde el siguiente equipo de la lista.'],
    items:[['Devuélveme a mi chica','Hombres G'],['Malamente','Rosalía'],['Cuando zarpa el amor','Camela'],['Tití me preguntó','Bad Bunny']]},
   {t:'dueto', fav:true, title:'Dueto con la cumpleañera', pts:'3 puntos al mejor dueto', hide:false,
    how:'Cada equipo manda a una persona a cantar con María Teresa. Ella elige el mejor dueto.',
    note:'Con 4 equipos, una estrofa o un estribillo por equipo. Usa el cronómetro de 30 s si se alarga.',
+   steps:['Cada equipo elige a un cantante.','Sale al escenario y canta un trozo con María Teresa.','El resto del equipo anima: ¡también cuenta!','María Teresa da 3 puntos al mejor dueto.'],
    items:[['Completamente loca','Alejandro Sanz']]},
   {t:'letra', fav:true, title:'Sigue la letra', pts:'2 puntos por equipo que lo consiga', hide:false,
    how:'Se corta la música y el equipo tiene que seguir cantando de memoria. María Teresa decide si vale.',
    note:'Un turno por equipo: corta en un punto distinto de la canción cada vez.',
+   steps:['Un equipo canta con la letra en pantalla.','De repente se corta la música.','El equipo sigue cantando de memoria.','Si lo clava, 2 puntos. Turno del siguiente equipo.'],
    items:[['Todos los besos','Los Rebujitos']]},
   {t:'baile', title:'Baila como María Teresa', pts:'3 puntos al mejor equipo', hide:false,
    how:'María Teresa marca los pasos y los equipos la copian. Ella elige al equipo que mejor lo hace.',
    note:'Que salgan todos los equipos a la vez. Pide un aplauso para cada equipo antes de que ella decida.',
+   steps:['María Teresa sale a bailar y marca los pasos.','Todos los equipos la copian a la vez.','María Teresa elige al equipo que mejor baila: 3 puntos.'],
    items:[['Aserejé','Las Ketchup']]},
-  {t:'final', fav:true, title:'Gran final con María Teresa', pts:'Puntos dobles: 6 al ganador', hide:false,
-   how:'Todos los equipos cantan con María Teresa. Ella elige el equipo ganador de la final.',
-   note:'Cierra con brindis. Después de esta prueba se anuncia el equipo campeón.',
+  {t:'final', fav:true, title:'Gran final con María Teresa', pts:'Comodín: 6 puntos', hide:false,
+   how:'Todos los equipos cantan con María Teresa. Ella usa su comodín: elige un equipo y le da 6 puntos.',
+   note:'El comodín puede darle la vuelta al marcador. Suma tú los puntos al equipo que elija y después anuncia el ganador con los botones del final.',
+   steps:['Todos los equipos cantan con María Teresa.','¡Dadlo todo, es la última prueba!','María Teresa usa su comodín: elige un equipo.','Ese equipo gana 6 puntos… y puede cambiarlo todo.'],
    items:[['Tú y yo volvemos al amor','Mónica Naranjo']]}
 ];
 var BINGO = {
+  steps:['Abre tu cartón en el móvil.','Cuando suene una canción de tu cartón, tócala.','¿Fila o columna completa? Grita «¡Línea!».','¿Cartón completo? Grita «¡Bingo!» y enseña tu código.'],
   how:'Todos juegan con su cartón en el móvil. Escuchad, marcad y gritad «¡Línea!» o «¡Bingo!». Si suena una favorita de María Teresa, ¡todos a cantar con ella!',
   note:'Saca canciones y pídeselas al técnico. Deja sonar unos 20-30 segundos cada una. Hay premio para la primera línea y para el bingo.'
 };
@@ -61,7 +67,7 @@ function score(card, on){
 }
 
 /* ---------- estado compartido ---------- */
-function defGame(){ return {cur:0, scores:[0,0,0,0], rev:{}, bingo:{round:1, called:[]}, bingoOn:false, buzzOpen:false, buzzId:0, timerEnd:0, locked:true}; }
+function defGame(){ return {cur:0, scores:[0,0,0,0], rev:{}, bingo:{round:1, called:[]}, bingoOn:false, buzzOpen:false, buzzId:0, winner:-1, timerEnd:0, locked:true}; }
 function normGame(v){
   var g = Object.assign(defGame(), v||{});
   g.scores = [0,1,2,3].map(function(i){ return +(toArr(v&&v.scores)[i])||0; });
@@ -69,6 +75,7 @@ function normGame(v){
   g.bingo = Object.assign({round:1, called:[]}, g.bingo||{});
   g.bingo.called = toArr(g.bingo.called);
   g.cur = Math.max(0, Math.min(ROUNDS.length, +g.cur||0));
+  g.winner = (g.winner>=0 && g.winner<4) ? +g.winner : -1;
   return g;
 }
 function normNames(v){ return [0,1,2,3].map(function(i){ var n = v && v[i]; return (typeof n==='string' && n.trim()) ? n : DEFAULT_NAMES[i]; }); }
@@ -129,7 +136,7 @@ function upd(fn){ var g=clone(St.game); fn(g); St.game=normGame(g); emit(); St.s
 var bumpTeam = -1;
 function leader(){ var s=St.game.scores, m=Math.max.apply(null,s); return (m>0 && s.filter(function(x){return x===m;}).length===1) ? s.indexOf(m) : -1; }
 function scoresHtml(opts){
-  opts = opts||{}; var L=leader();
+  opts = opts||{}; var L = opts.host ? leader() : -1;
   return '<section class="scores" aria-label="Marcador">'+St.names.map(function(n,i){
     return '<div class="team'+(i===L?' lead':'')+(i===opts.mine?' mine':'')+'" style="--tc:'+COLORS[i]+'">'+
       '<div class="name">'+esc(n)+(i===opts.mine?' · tú':'')+'</div>'+
@@ -148,6 +155,7 @@ function itemsHtml(r, host){
     return '<li>'+label+btn+'</li>';
   }).join('')+'</ul>';
 }
+function stepsHtml(a){ return a&&a.length ? '<ol class="steps">'+a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol>' : ''; }
 function kicker(r){ return '<div class="kicker"><span class="chip">Prueba '+(St.game.cur+1)+' de '+ROUNDS.length+'</span>'+(r.fav?'<span class="chip fav">★ Favorita de María Teresa</span>':'')+'<span>'+esc(r.pts)+'</span></div>'; }
 function timerHtml(){
   if (!St.game.timerEnd) return '';
@@ -175,9 +183,9 @@ function paint(html){
 var H = {tab:'concurso', chk:'', confirm:''};
 function hostStage(){
   var r = ROUNDS[St.game.cur];
-  if (!r) return '<section class="panel"><p class="title">¡Fin del concurso!</p><p class="how">Anuncia al equipo campeón y que María Teresa entregue el premio. Después, el bingo musical.</p><div class="ctrl"><button class="ghost" data-act="prev">← Volver a la última prueba</button><button class="on big" data-act="gobingo">Ir al bingo →</button></div></section>';
+  if (!r) return '<section class="panel"><p class="title">¡Fin del concurso!</p><p class="how">La pantalla grande no dice quién ha ganado. Cuando quieras, anúncialo tú y pulsa el equipo ganador para que salga en grande.</p><div class="ctrl">'+St.names.map(function(n,i){ return '<button data-win="'+i+'" class="'+(St.game.winner===i?'on':'')+'" style="border-color:'+COLORS[i]+'">Gana '+esc(n)+'</button>'; }).join('')+'</div>'+(St.game.winner>=0?'<div class="ctrl"><button class="ghost" data-win="-1">Ocultar ganador</button></div>':'')+'<div class="ctrl"><button class="ghost" data-act="prev">← Volver a la última prueba</button><button class="on big" data-act="gobingo">Ir al bingo →</button></div></section>';
   var h = '<section class="panel">'+kicker(r)+'<p class="title">'+esc(r.title)+'</p><p class="how">'+esc(r.how)+'</p>'+
-    (r.note?'<p class="note"><b>Para ti:</b> '+esc(r.note)+'</p>':'')+itemsHtml(r,true);
+    (r.note?'<p class="note"><b>Para ti:</b> '+esc(r.note)+'</p>':'')+stepsHtml(r.steps)+itemsHtml(r,true);
   h += '<div class="ctrl"><button data-timer="15">15 s</button><button data-timer="30">30 s</button><button data-timer="60">60 s</button></div>'+
     '<div class="ctrl"><button class="ghost" data-act="prev"'+(St.game.cur===0?' disabled':'')+'>← Anterior</button><button class="on big" data-act="next">'+(St.game.cur===ROUNDS.length-1?'Terminar concurso':'Siguiente prueba →')+'</button></div></section>';
   return h;
@@ -246,11 +254,12 @@ function hostClick(b){
   if (d.tab){ H.tab=d.tab; H.confirm=''; render(); return; }
   if (d.add!=null){ var i=+d.add; bumpTeam=i; upd(function(g){ g.scores[i]=Math.max(0,g.scores[i]+(+d.p)); }); return; }
   if (d.rev!=null){ var k=St.game.cur+'-'+d.rev; upd(function(g){ if(g.rev[k]) delete g.rev[k]; else g.rev[k]=true; }); return; }
-  if (d.go!=null){ upd(function(g){ g.cur=+d.go; g.timerEnd=0; }); window.scrollTo(0,0); return; }
+  if (d.go!=null){ St.buzzClear(); upd(function(g){ g.cur=+d.go; g.timerEnd=0; g.buzzOpen=false; }); window.scrollTo(0,0); return; }
+  if (d.win!=null){ upd(function(g){ g.winner=+d.win; }); return; }
   if (d.timer){ beep(880,.1); upd(function(g){ g.timerEnd=Date.now()+(+d.timer)*1000; }); return; }
   switch(d.act){
-    case 'next': upd(function(g){ g.cur=Math.min(ROUNDS.length,g.cur+1); g.timerEnd=0; }); window.scrollTo(0,0); break;
-    case 'prev': upd(function(g){ g.cur=Math.max(0,g.cur-1); g.timerEnd=0; }); break;
+    case 'next': St.buzzClear(); upd(function(g){ g.cur=Math.min(ROUNDS.length,g.cur+1); g.timerEnd=0; g.buzzOpen=false; }); window.scrollTo(0,0); break;
+    case 'prev': St.buzzClear(); upd(function(g){ g.cur=Math.max(0,g.cur-1); g.timerEnd=0; g.buzzOpen=false; }); break;
     case 'stoptimer': upd(function(g){ g.timerEnd=0; }); break;
     case 'draw': upd(function(g){ var free=POOL.map(function(_,i){return i;}).filter(function(i){return g.bingo.called.indexOf(i)<0;}); if(free.length) g.bingo.called.push(free[Math.floor(Math.random()*free.length)]); }); break;
     case 'undo': upd(function(g){ g.bingo.called.pop(); }); break;
@@ -279,18 +288,19 @@ function hostChange(el){
 function screenBuzz(){
   var rank=buzzRank();
   if (rank.length) return '<p class="buzzwin" style="--tc:'+COLORS[rank[0].t]+'">¡'+esc(St.names[rank[0].t])+' ha pulsado primero!</p>';
-  if (St.game.buzzOpen) return '<p class="buzzwin open">¡Pulsador abierto! ¡Pulsad en el móvil!</p>';
+  if (St.game.buzzOpen) return '<p class="buzzwin open">¡Pulsador abierto! Pulsad en el móvil</p>';
   return '';
 }
 function renderScreen(){
   var r = ROUNDS[St.game.cur], h = '<div class="screen"><header><h1>Furor · <em>Los 40 de María Teresa</em></h1>'+(St.mode==='firebase'&&St.online?'':statusPill())+'</header>'+scoresHtml({})+'<section class="stage">';
   if (St.game.bingoOn){
-    h += '<div><div class="kicker"><span class="chip">Después del concurso</span></div><p class="title">Bingo musical · Partida '+St.game.bingo.round+'</p><p class="how">'+esc(BINGO.how)+'</p><p class="bigcount"><span class="bignum">'+St.game.bingo.called.length+'</span> canciones han sonado</p></div>';
+    h += '<div><div class="kicker"><span class="chip">Después del concurso</span></div><p class="title">Bingo musical · Partida '+St.game.bingo.round+'</p>'+stepsHtml(BINGO.steps)+'<p class="bigcount"><span class="bignum">'+St.game.bingo.called.length+'</span> canciones han sonado</p></div>';
   } else if (!r){
-    var L=leader();
-    h += '<div><p class="kicker"><span class="chip">Fin del concurso</span></p><p class="title">'+(L>=0?'¡Gana '+esc(St.names[L])+'!':'¡Empate! Decide María Teresa')+'</p><p class="how">Y ahora… ¡bingo musical! Abrid el móvil.</p></div>';
+    var W=St.game.winner;
+    h += W>=0 ? '<div><p class="kicker"><span class="chip">Fin del concurso</span></p><p class="title winner" style="color:'+COLORS[W]+'">¡Gana '+esc(St.names[W])+'!</p><p class="how">¡Enhorabuena! Y ahora… bingo musical.</p></div>'
+              : '<div><p class="kicker"><span class="chip">Fin del concurso</span></p><p class="title">¿Quién ha ganado?</p><p class="how">Atentos: el presentador va a anunciar al equipo ganador…</p></div>';
   } else {
-    h += '<div>'+screenBuzz()+kicker(r)+'<p class="title">'+esc(r.title)+'</p><p class="how">'+esc(r.how)+'</p>'+itemsHtml(r,false)+'</div>';
+    h += '<div>'+screenBuzz()+kicker(r)+'<p class="title">'+esc(r.title)+'</p>'+stepsHtml(r.steps)+itemsHtml(r,false)+'</div>';
   }
   h += '<div class="join"><img class="qr" alt="QR para unirse" src="'+QR_SRC+'"><span>Escanea y elige el accesorio que te ha tocado</span><b>'+esc(JOIN_URL.replace('https://','').replace(/\/$/,''))+'</b></div></section></div>';
   paint(h+timerHtml());
@@ -337,8 +347,9 @@ function guestBuzz(){
 }
 function guestContest(){
   var r=ROUNDS[St.game.cur];
-  var stage = !r ? '<section class="panel"><p class="title">¡Fin del concurso!</p><p class="how">Mira la pantalla grande para ver al campeón.</p></section>'
-    : '<section class="panel">'+kicker(r)+'<p class="title">'+esc(r.title)+'</p><p class="how">'+esc(r.how)+'</p>'+itemsHtml(r,false)+'</section>';
+  var W=St.game.winner;
+  var stage = !r ? '<section class="panel"><p class="title">'+(W>=0?'¡Gana '+esc(St.names[W])+'!':'¡Fin del concurso!')+'</p><p class="how">'+(W>=0?'¡Enhorabuena! Ahora, bingo musical.':'El presentador va a anunciar al equipo ganador…')+'</p></section>'
+    : '<section class="panel">'+kicker(r)+'<p class="title">'+esc(r.title)+'</p>'+stepsHtml(r.steps)+itemsHtml(r,false)+'</section>';
   return guestBuzz() + scoresHtml({mine:me.team}) + stage;
 }
 function renderGuest(){
