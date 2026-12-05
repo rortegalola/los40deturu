@@ -117,3 +117,15 @@ pre.rules{background:var(--bg);border:1px solid var(--line);border-radius:10px;p
 .card.check{max-width:460px}
 .screen .bigcount{margin:0;font-size:min(1.7vw,3.4vh);color:var(--muted);display:flex;align-items:baseline;gap:1vw}
 @media (prefers-reduced-motion:no-preference){.team .pts{transition:transform .25s}.team .pts.bump{transform:scale(1.15)}}
+
+/* pulsador */
+.buzz{width:100%;min-height:42vh;border-radius:28px;border:0;background:var(--tc);color:var(--ink);font-family:var(--display);font-weight:400;font-size:clamp(48px,16vw,90px);box-shadow:0 10px 0 rgba(0,0,0,.35);touch-action:manipulation}
+.buzz:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.rank{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.rank li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel2);border-left:6px solid var(--tc);border-radius:12px;padding:10px 12px}
+.rank li b{color:var(--tc);font-size:18px}
+.rank li small{color:var(--muted)}
+.rank li button{margin-left:auto}
+.chip.live{background:var(--t3)}
+.buzzwin{margin:0;font-family:var(--display);font-size:min(3.4vw,7vh);line-height:1.1;color:var(--tc)}
+.buzzwin.open{color:var(--t3)}

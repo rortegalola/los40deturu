@@ -13,8 +13,8 @@ var FIREBASE_VER = '10.12.2';
 /* ---------- Las 6 pruebas: María Teresa en todas ---------- */
 var ROUNDS = [
   {t:'adivina', title:'¿Qué canción es?', pts:'1 punto por acierto', hide:true,
-   how:'Suena la intro. El primer equipo que grite título y artista se lleva el punto. María Teresa decide si la respuesta vale.',
-   note:'Pide al técnico las intros una a una. Desvela cada respuesta en pantalla cuando alguien acierte.',
+   how:'Suena la intro. El primer equipo que pulse en el móvil responde: si acierta título y artista, se lleva el punto. María Teresa decide si vale.',
+   note:'Antes de cada intro pulsa «Nueva ronda de pulsador». Cuando un equipo pulse, para la música y deja que responda. Si falla, responde el siguiente de la lista. Desvela la respuesta en pantalla al acertar.',
    items:[['Devuélveme a mi chica','Hombres G'],['Malamente','Rosalía'],['Cuando zarpa el amor','Camela'],['Tití me preguntó','Bad Bunny']]},
   {t:'dueto', fav:true, title:'Dueto con la cumpleañera', pts:'3 puntos al mejor dueto', hide:false,
    how:'Cada equipo manda a una persona a cantar con María Teresa. Ella elige el mejor dueto.',
@@ -61,7 +61,7 @@ function score(card, on){
 }
 
 /* ---------- estado compartido ---------- */
-function defGame(){ return {cur:0, scores:[0,0,0,0], rev:{}, bingo:{round:1, called:[]}, bingoOn:false, timerEnd:0, locked:true}; }
+function defGame(){ return {cur:0, scores:[0,0,0,0], rev:{}, bingo:{round:1, called:[]}, bingoOn:false, buzzOpen:false, buzzId:0, timerEnd:0, locked:true}; }
 function normGame(v){
   var g = Object.assign(defGame(), v||{});
   g.scores = [0,1,2,3].map(function(i){ return +(toArr(v&&v.scores)[i])||0; });
@@ -73,7 +73,15 @@ function normGame(v){
 }
 function normNames(v){ return [0,1,2,3].map(function(i){ var n = v && v[i]; return (typeof n==='string' && n.trim()) ? n : DEFAULT_NAMES[i]; }); }
 
-var St = { game:normGame(null), names:DEFAULT_NAMES.slice(), mode:'', online:false, uid:'', perm:true, ready:false };
+var St = { game:normGame(null), names:DEFAULT_NAMES.slice(), mode:'', online:false, uid:'', perm:true, ready:false, buzz:[] };
+St.buzzPress = function(){ return Promise.reject(new Error('local')); };
+St.buzzClear = function(){ return Promise.resolve(); };
+/* Pulsador: primera pulsación de cada equipo, ordenadas por la hora del servidor de Firebase */
+function buzzRank(){
+  var seen={}, out=[];
+  St.buzz.slice().sort(function(a,b){ return a.at-b.at; }).forEach(function(b){ if(seen[b.t]==null){ seen[b.t]=1; out.push(b); } });
+  return out;
+}
 var subs = [];
 function emit(){ subs.forEach(function(f){ f(); }); }
 
@@ -107,6 +115,9 @@ function startFirebase(c){
     firebase.auth().signInAnonymously().catch(function(e){ St.authErr = (e && e.code) || 'error'; emit(); });
     St.setGame = function(g){ return db.ref('game').set(g).then(function(){ if(!St.perm){ St.perm=true; emit(); } }, function(){ if(St.perm){ St.perm=false; emit(); } }); };
     St.setName = function(i,n){ return db.ref('names/'+i).set(n); };
+    db.ref('buzz').on('value', function(s){ var v=s.val()||{}; St.buzz=Object.keys(v).map(function(k){ return {uid:k, t:+v[k].t, at:+v[k].at}; }).filter(function(b){ return b.t>=0 && b.t<4 && b.at>0; }); emit(); });
+    St.buzzPress = function(team){ return db.ref('buzz/'+St.uid).set({t:team, at:firebase.database.ServerValue.TIMESTAMP}); };
+    St.buzzClear = function(){ return db.ref('buzz').remove(); };
   })
   .catch(function(){ St.loadErr=true; startLocal(); });
 }
@@ -194,10 +205,24 @@ function hostList(){
     return '<div class="li'+(i===St.game.cur?' cur':'')+(i<St.game.cur?' done':'')+'"><span class="n">'+(i+1)+'</span><span class="t">'+esc(r.title)+'<small>'+(r.fav?'★ ':'')+esc(r.items.map(function(x){return x[0];}).join(' · '))+'</small></span><button class="ghost" data-go="'+i+'">Ir</button></div>';
   }).join('')+'</section>';
 }
+function hostBuzz(){
+  if (St.mode!=='firebase') return '';
+  var g=St.game, rank=buzzRank();
+  var h='<section class="panel buzzpanel"><div class="kicker"><span class="chip'+(g.buzzOpen?' live':'')+'">Pulsador '+(g.buzzOpen?'abierto':'cerrado')+'</span><span>Úsalo en «¿Qué canción es?» o cuando quieras</span></div>';
+  if (rank.length){
+    h += '<ol class="rank">'+rank.map(function(b,i){ var d = i? ' <small>+'+((b.at-rank[0].at)/1000).toFixed(2)+' s</small>' : ' <small>¡el más rápido!</small>';
+      return '<li style="--tc:'+COLORS[b.t]+'"><b>'+esc(St.names[b.t])+'</b>'+d+(i===0?'<button data-add="'+b.t+'" data-p="1">+1 a '+esc(St.names[b.t])+'</button>':'')+'</li>'; }).join('')+'</ol>';
+  } else if (g.buzzOpen) h += '<p class="help">Esperando a que alguien pulse…</p>';
+  h += '<div class="ctrl"><button class="on big" data-act="buzzopen">'+(rank.length||g.buzzOpen?'Nueva ronda de pulsador':'Abrir pulsador')+'</button>'+(g.buzzOpen?'<button class="ghost" data-act="buzzclose">Cerrar pulsador</button>':'')+'</div></section>';
+  return h;
+}
 function hostSetup(){
   var rules = JSON.stringify({rules:{'.read':true,
     game:{'.write':"auth != null && auth.uid === '"+(St.uid||'TU_CODIGO')+"'"},
-    names:{'$t':{'.write':"auth != null && (auth.uid === '"+(St.uid||'TU_CODIGO')+"' || root.child('game/locked').val() !== true)",'.validate':'newData.isString() && newData.val().length > 0 && newData.val().length <= 24'}}}}, null, 2);
+    names:{'$t':{'.write':"auth != null && (auth.uid === '"+(St.uid||'TU_CODIGO')+"' || root.child('game/locked').val() !== true)",'.validate':'newData.isString() && newData.val().length > 0 && newData.val().length <= 24'}},
+    buzz:{'.write':"auth != null && auth.uid === '"+(St.uid||'TU_CODIGO')+"'",
+      '$uid':{'.write':"auth != null && auth.uid === $uid && !data.exists() && root.child('game/buzzOpen').val() === true",
+        '.validate':"newData.hasChildren(['t','at']) && newData.child('t').isNumber() && newData.child('t').val() >= 0 && newData.child('t').val() <= 3 && newData.child('at').val() === now"}}}}, null, 2);
   var h = '<section class="panel"><h2>Nombres de los equipos</h2><p class="help">Cada invitado elige en su móvil el accesorio que le ha tocado. Aquí puedes cambiar los nombres si hace falta.</p>'+
     St.names.map(function(n,i){ return '<label style="--tc:'+COLORS[i]+'">Equipo '+(i+1)+'<input id="nm-'+i+'" data-name="'+i+'" maxlength="24" value="'+esc(n)+'"></label>'; }).join('')+'</section>';
   h += '<section class="panel"><h2>Invitados</h2><div class="ctrl" style="align-items:center"><img class="qr" alt="QR de la página de los móviles" src="'+QR_SRC+'"><div style="flex:2 1 220px"><p class="help">Que escaneen el QR o abran:</p><p><b>'+esc(JOIN_URL.replace('https://',''))+'</b></p><p class="help">Para el monitor grande abre la pantalla en otra ventana, arrástrala a ese monitor y pulsa F11.</p></div></div><a class="btn" href="pantalla.html" target="_blank" rel="noopener">Abrir pantalla grande</a></section>';
@@ -211,7 +236,7 @@ function hostSetup(){
 function renderHost(){
   var h = '<div class="wrap"><header><div><h1>Presentador · <em>Los 40 de María Teresa</em></h1></div>'+statusPill()+'</header>'+
     '<nav class="tabs"><button data-tab="concurso" class="'+(H.tab==='concurso'?'on':'')+'">Concurso</button><button data-tab="bingo" class="'+(H.tab==='bingo'?'on':'')+'">Bingo'+(St.game.bingoOn?' ●':'')+'</button><button data-tab="ajustes" class="'+(H.tab==='ajustes'?'on':'')+'">Equipos y ajustes</button><a class="btn" href="pantalla.html" target="_blank" rel="noopener">Pantalla grande ↗</a></nav>';
-  h += (H.tab==='concurso') ? (St.game.bingoOn?'<p class="note"><b>Ojo:</b> el bingo está en marcha en las pantallas. Termínalo en la pestaña Bingo para volver a mostrar el marcador.</p>':'') + scoresHtml({host:true}) + hostStage() + hostList() : (H.tab==='bingo' ? hostBingo() : hostSetup());
+  h += (H.tab==='concurso') ? (St.game.bingoOn?'<p class="note"><b>Ojo:</b> el bingo está en marcha en las pantallas. Termínalo en la pestaña Bingo para volver a mostrar el marcador.</p>':'') + scoresHtml({host:true}) + hostBuzz() + hostStage() + hostList() : (H.tab==='bingo' ? hostBingo() : hostSetup());
   paint(h+'</div>'+timerHtml());
 }
 var actx=null;
@@ -236,7 +261,9 @@ function hostClick(b){
     case 'newgame': H.confirm=''; H.chk=''; upd(function(g){ g.bingo.round++; g.bingo.called=[]; }); break;
     case 'reset': H.confirm=''; H.chk=''; H.tab='concurso'; upd(function(g){ var r=(g.bingo&&g.bingo.round||1)+1; Object.assign(g, defGame()); g.bingo.round=r; }); DEFAULT_NAMES.forEach(function(n,i){ St.setName(i,n); }); break;
     case 'gobingo': H.tab='bingo'; render(); window.scrollTo(0,0); break;
-    case 'bingoon': upd(function(g){ g.bingoOn=true; g.timerEnd=0; }); break;
+    case 'bingoon': upd(function(g){ g.bingoOn=true; g.timerEnd=0; g.buzzOpen=false; }); break;
+    case 'buzzopen': St.buzzClear().then(function(){ upd(function(g){ g.buzzOpen=true; g.buzzId=(g.buzzId||0)+1; }); }); break;
+    case 'buzzclose': upd(function(g){ g.buzzOpen=false; }); break;
     case 'bingooff': upd(function(g){ g.bingoOn=false; }); H.tab='concurso'; break;
     case 'copyrules': var t=document.getElementById('rules').textContent;
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent='Copiadas'; }, function(){ var r=document.createRange(); r.selectNodeContents(document.getElementById('rules')); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Seleccionadas: pulsa Ctrl+C'; });
@@ -249,6 +276,12 @@ function hostChange(el){
 }
 
 /* ---------- PANTALLA GRANDE ---------- */
+function screenBuzz(){
+  var rank=buzzRank();
+  if (rank.length) return '<p class="buzzwin" style="--tc:'+COLORS[rank[0].t]+'">¡'+esc(St.names[rank[0].t])+' ha pulsado primero!</p>';
+  if (St.game.buzzOpen) return '<p class="buzzwin open">¡Pulsador abierto! ¡Pulsad en el móvil!</p>';
+  return '';
+}
 function renderScreen(){
   var r = ROUNDS[St.game.cur], h = '<div class="screen"><header><h1>Furor · <em>Los 40 de María Teresa</em></h1>'+(St.mode==='firebase'&&St.online?'':statusPill())+'</header>'+scoresHtml({})+'<section class="stage">';
   if (St.game.bingoOn){
@@ -257,7 +290,7 @@ function renderScreen(){
     var L=leader();
     h += '<div><p class="kicker"><span class="chip">Fin del concurso</span></p><p class="title">'+(L>=0?'¡Gana '+esc(St.names[L])+'!':'¡Empate! Decide María Teresa')+'</p><p class="how">Y ahora… ¡bingo musical! Abrid el móvil.</p></div>';
   } else {
-    h += '<div>'+kicker(r)+'<p class="title">'+esc(r.title)+'</p><p class="how">'+esc(r.how)+'</p>'+itemsHtml(r,false)+'</div>';
+    h += '<div>'+screenBuzz()+kicker(r)+'<p class="title">'+esc(r.title)+'</p><p class="how">'+esc(r.how)+'</p>'+itemsHtml(r,false)+'</div>';
   }
   h += '<div class="join"><img class="qr" alt="QR para unirse" src="'+QR_SRC+'"><span>Escanea y elige el accesorio que te ha tocado</span><b>'+esc(JOIN_URL.replace('https://','').replace(/\/$/,''))+'</b></div></section></div>';
   paint(h+timerHtml());
@@ -286,11 +319,27 @@ function guestBingo(){
     (live()?'<p class="help">Han sonado '+St.game.bingo.called.length+' canciones.</p>':'')+'</section>';
   return h;
 }
+function guestBuzz(){
+  if (!live()) return '';
+  var g=St.game, rank=buzzRank(), mine=St.buzz.filter(function(b){ return b.uid===St.uid; })[0];
+  if (!g.buzzOpen && !rank.length) return '';
+  var h='<section class="panel">';
+  if (mine){
+    var pos = rank.map(function(b){return b.t;}).indexOf(me.team);
+    h += '<p class="title" style="color:'+COLORS[me.team]+'">'+(rank[0] && rank[0].t===me.team ? '¡Tu equipo ha sido el más rápido!' : (pos>=0 ? 'Tu equipo ha llegado '+(pos+1)+'º' : '¡Pulsado!'))+'</p>';
+  } else if (rank.length && rank.some(function(b){return b.t===me.team;})){
+    h += '<p class="title">Tu equipo ya ha pulsado</p>';
+  } else if (g.buzzOpen){
+    h += '<button class="buzz" data-act="buzz" style="--tc:'+COLORS[me.team]+'">¡PULSA!</button>';
+  }
+  if (rank.length) h += '<p class="help">Primero: <b>'+esc(St.names[rank[0].t])+'</b></p>';
+  return h+'</section>';
+}
 function guestContest(){
   var r=ROUNDS[St.game.cur];
   var stage = !r ? '<section class="panel"><p class="title">¡Fin del concurso!</p><p class="how">Mira la pantalla grande para ver al campeón.</p></section>'
     : '<section class="panel">'+kicker(r)+'<p class="title">'+esc(r.title)+'</p><p class="how">'+esc(r.how)+'</p>'+itemsHtml(r,false)+'</section>';
-  return scoresHtml({mine:me.team}) + stage;
+  return guestBuzz() + scoresHtml({mine:me.team}) + stage;
 }
 function renderGuest(){
   var h = '<div class="wrap">';
@@ -322,6 +371,8 @@ function guestClick(b){
   if (d.round){ me.round=+d.round; saveMe(); render(); return; }
   if (d.m!=null){ var R=guestRound(), mk=me.marks[R]||(me.marks[R]=[]), x=+d.m, at=mk.indexOf(x); if(at>=0) mk.splice(at,1); else mk.push(x); saveMe(); render(); return; }
   switch(d.act){
+    case 'buzz': b.disabled=true; b.textContent='¡Enviado!'; if (navigator.vibrate) try{ navigator.vibrate(80); }catch(e){}
+      St.buzzPress(me.team).catch(function(){ alertMsg('No ha llegado: el pulsador ya estaba cerrado.'); render(); }); break;
     case 'switch': me.team=-1; G.editing=false; saveMe(); render(); break;
     case 'editname': G.editing=true; render(); var t=document.getElementById('tname'); if(t) t.focus(); break;
     case 'noname': G.editing=false; render(); break;
