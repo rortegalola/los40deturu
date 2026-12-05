@@ -98,14 +98,14 @@ function startFirebase(c){
   .then(function(){ return Promise.all([loadScript(base+'firebase-auth-compat.js'), loadScript(base+'firebase-database-compat.js')]); })
   .then(function(){
     firebase.initializeApp(c);
-    var db = firebase.database(), gotGame=false, rawNull=false;
-    function maybeInit(){ if (PAGE==='host' && St.uid && gotGame && rawNull){ rawNull=false; St.setGame(defGame()); } }
+    var db = firebase.database(), gotGame=false, rawNull=false, initTried=false;
+    function maybeInit(){ if (!initTried && PAGE==='host' && St.uid && gotGame && rawNull){ initTried=true; rawNull=false; St.setGame(defGame()); } }
     db.ref('.info/connected').on('value', function(s){ St.online=!!s.val(); emit(); });
     db.ref('game').on('value', function(s){ var v=s.val(); gotGame=true; rawNull=(v==null); St.game=normGame(v); St.ready=true; emit(); maybeInit(); });
     db.ref('names').on('value', function(s){ St.names=normNames(s.val()); emit(); });
     firebase.auth().onAuthStateChanged(function(u){ if(u){ St.uid=u.uid; emit(); maybeInit(); } });
     firebase.auth().signInAnonymously().catch(function(e){ St.authErr = (e && e.code) || 'error'; emit(); });
-    St.setGame = function(g){ return db.ref('game').set(g).then(function(){ St.perm=true; emit(); }, function(){ St.perm=false; emit(); }); };
+    St.setGame = function(g){ return db.ref('game').set(g).then(function(){ if(!St.perm){ St.perm=true; emit(); } }, function(){ if(St.perm){ St.perm=false; emit(); } }); };
     St.setName = function(i,n){ return db.ref('names/'+i).set(n); };
   })
   .catch(function(){ St.loadErr=true; startLocal(); });
